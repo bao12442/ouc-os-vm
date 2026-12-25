@@ -1,0 +1,21 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 3 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ vmobserve
+===OUC===c0: xv6 virtual memory observation ===
+code  address : 0x0
+global address: 0x1000
+stack address : 0x3FAC
+heap  before  : 0x4000
+heap  after   : 0x5000
+heap growth   : 4096 bytes
+===c0 observation finished ===
+
+current process: pid=3 name=vmobserve
+Printing the Page table 0x0000000087f25000
+=== Congratulations! Welcome to C1 ===
+$ qemu-system-riscv64: terminating on signal 15 from pid 7934 (make)
